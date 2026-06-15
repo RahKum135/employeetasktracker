@@ -1,1 +1,30 @@
-<p>task-form works!</p>
+
+<h1>
+  {{ taskId ? 'Edit Task' : 'Create Task' }}
+</h1>
+<input
+  type="text"
+  placeholder="Title"
+  [(ngModel)]="task.title"
+/>
+
+<br><br>
+
+<textarea
+  placeholder="Description"
+  [(ngModel)]="task.description">
+</textarea>
+
+<br><br>
+
+ <select [(ngModel)]="task.status">
+  <option value="To Do">To Do</option>
+  <option value="In Progress">In Progress</option>
+  <option value="Done">Done</option>
+</select>
+
+<br><br>
+
+<button (click)="saveTask()">
+  {{ taskId ? 'Update' : 'Save' }}
+</button>

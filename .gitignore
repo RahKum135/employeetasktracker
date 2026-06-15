@@ -4,7 +4,10 @@
 /dist
 /tmp
 /out-tsc
-/bazel-out
+/bazel-
+./backend
+
+
 
 # Node
 /node_modules
@@ -42,3 +45,5 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+backend/package-lock.json
+backend/node_modules/

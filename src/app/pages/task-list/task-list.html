@@ -1,1 +1,27 @@
-<p>task-list works!</p>
+<h2>Task List</h2>
+
+<div *ngFor="let task of tasks()">
+
+  <h3>{{ task.title }}</h3>
+
+  <p>Description: {{ task.description }}</p>
+
+  <p>Status: {{ task.status }}</p>
+
+  <button
+    *ngIf="authService.isAdmin()"
+    [routerLink]="['/task-form', task._id]">
+    Edit
+  </button>
+
+  <button
+    *ngIf="authService.isAdmin()"
+    (click)="deleteTask(task._id)">
+    Delete
+  </button>
+
+  <hr>
+
+</div>
+
+<p>Length: {{ tasks().length }}</p>
